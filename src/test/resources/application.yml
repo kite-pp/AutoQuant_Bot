@@ -4,7 +4,6 @@ telegram:
   chat:
     id: "test-chat-id"
 
-# 만약 Alpaca 키도 @Value로 불러오고 있다면 아래 내용도 추가합니다.
 alpaca:
   api-key: "test-api-key"
-  secret-key: "test-secret-key"s
+  secret-key: "test-secret-key"
