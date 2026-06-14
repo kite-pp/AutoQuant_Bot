@@ -64,17 +64,27 @@ jobs:
           echo "$EC2_SSH_KEY" > private_key.pem
           chmod 600 private_key.pem
           
-          # [탐지 1] 환경변수에 띄어쓰기나 엔터가 섞였는지 글자 수 확인
-          echo "=== 환경변수 체크 ==="
-          echo "HOST: '${EC2_HOST}' (길이: ${#EC2_HOST})"
-          echo "USERNAME: '${EC2_USERNAME}' (길이: ${#EC2_USERNAME})"
-          
-          # [탐지 2] 빌드된 jar 파일이 정상적으로 존재하는지 확인
-          echo "=== 다운로드된 jar 파일 목록 ==="
-          ls -al build/libs/
           jar_file=$(find build/libs -name '*.jar' ! -name '*plain.jar' | head -n 1)
-          echo "선택된 파일: '$jar_file'"
           
-          # [탐지 3] SCP 상세 로그(-v) 출력 모드로 전송 시도
-          echo "=== SCP 전송 시작 ==="
-          scp -v -i private_key.pem -o StrictHostKeyChecking=no "$jar_file" ${EC2_USERNAME}@${EC2_HOST}:/home/${EC2_USERNAME}/QuantBot.jar
+          # 1. 파일 전송 (방금 성공한 그 명령어)
+          scp -i private_key.pem -o StrictHostKeyChecking=no "$jar_file" ${EC2_USERNAME}@${EC2_HOST}:/home/${EC2_USERNAME}/QuantBot.jar
+          
+          # 2. 서버 접속 후 실행 (에러 방지 로직 완벽 적용)
+          ssh -i private_key.pem -o StrictHostKeyChecking=no $EC2_USERNAME@$EC2_HOST "
+            echo \"$PROD_YML\" > /home/$EC2_USERNAME/application.yml
+          
+            # 기존 봇이 켜져 있는지 확인하고 안전하게 끄기 (없어도 에러 안 남)
+            PID=\$(pgrep -f QuantBot.jar)
+            if [ -z \"\$PID\" ]; then
+                echo \"기존에 실행 중인 봇이 없습니다. 바로 새로 실행합니다.\"
+            else
+                echo \"기존 봇(\$PID)을 종료합니다.\"
+                kill -15 \$PID
+                sleep 10
+            fi
+          
+            # 새 봇을 백그라운드로 실행하고 SSH 접속 깔끔하게 끊기 (< /dev/null 추가)
+            nohup java -jar /home/$EC2_USERNAME/QuantBot.jar --spring.config.location=file:/home/$EC2_USERNAME/application.yml > app.log 2>&1 < /dev/null &
+          "
+          
+          rm -f private_key.pem
