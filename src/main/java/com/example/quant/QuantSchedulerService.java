@@ -59,8 +59,6 @@ public class QuantSchedulerService {
     public void autoTradeService(){
         log.info("분석 스케줄러를 기반으로 거래를 시작합니다.");
         try{
-
-
         } catch(Exception e){
             log.error("트레이딩 오류. 에러 발생. 관리자에게 문의하세요.");
             telegramNotifier.sendMessage("퀀트 봇 거래 오류 발생 : " + e.getMessage());
