@@ -83,8 +83,10 @@ jobs:
                 sleep 10
             fi
           
-            # 새 봇을 백그라운드로 실행하고 SSH 접속 깔끔하게 끊기 (< /dev/null 추가)
-            nohup java -jar /home/$EC2_USERNAME/QuantBot.jar --spring.config.location=file:/home/$EC2_USERNAME/application.yml > app.log 2>&1 < /dev/null &
+          # 새 봇을 백그라운드로 실행하고 터미널 세션에서 분리(disown)
+            nohup java -jar /home/$EC2_USERNAME/QuantBot.jar --spring.config.location=file:/home/$EC2_USERNAME/application.yml > app.log 2>&1 &
+            disown
+            echo "봇이 성공적으로 실행되었습니다."
           "
           
           rm -f private_key.pem
