@@ -7,3 +7,4 @@ telegram:
 alpaca:
   api-key: "test-api-key"
   secret-key: "test-secret-key"
+  market-data-url: "https://data.alpaca.markets"
