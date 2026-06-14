@@ -8,13 +8,13 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class AlpacaConfig {
 
-    @Value("${alpaca.api.key-id}")
+    @Value("${alpaca.api-key}")
     private String keyId;
 
-    @Value("${alpaca.api.secret-key}")
+    @Value("${alpaca.secret-key}")
     private String secretKey;
 
-    @Value("${alpaca.api.market-data-url")
+    @Value("${alpaca.market-data-url")
     private String baseUrl;
 
     @Bean
