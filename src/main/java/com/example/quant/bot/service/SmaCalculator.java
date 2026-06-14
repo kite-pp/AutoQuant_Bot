@@ -19,10 +19,9 @@ public class SmaCalculator {
     public double calculateSma(List<StockBarDto> bars, int windowSize, int offset) {
 
         // 1. 데이터 개수 방어 로직 (데이터가 모자라면 계산 불가)
-        if (bars == null || bars.size() < windowSize + offset) {
-            throw new IllegalArgumentException(
-                    String.format("데이터가 부족합니다. (필요: %d, 현재: %d)", windowSize + offset, bars == null ? 0 : bars.size())
-            );
+        if (bars == null || bars.size() < 20) {
+            System.out.println("데이터가 부족하여 SMA를 계산할 수 없습니다. 더 많은 데이터가 필요합니다.");
+            return 0.0; // 에러 대신 0을 반환하여 봇이 죽지 않게 함
         }
 
         // 2. 창문(Window) 자르기
