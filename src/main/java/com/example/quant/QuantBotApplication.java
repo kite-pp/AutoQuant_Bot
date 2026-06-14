@@ -21,7 +21,7 @@ public class QuantBotApplication {
             System.out.println(" [test] 서버 가동 완료. 퀀트 스케줄러 강제 1회실행중...");
             System.out.println("===========================================");
 
-//            quantSchedulerService.runDailyQuant();
+            quantSchedulerService.runDailyQuant();
         };
     }
 }
