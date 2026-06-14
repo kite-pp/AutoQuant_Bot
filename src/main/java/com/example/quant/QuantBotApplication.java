@@ -4,6 +4,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @EnableScheduling
@@ -15,6 +16,7 @@ public class QuantBotApplication {
         SpringApplication.run(QuantBotApplication.class, args);
     }
     @Bean
+    @Profile("!test")
     public CommandLineRunner testRunner(QuantSchedulerService quantSchedulerService) {
         return args -> {
             System.out.println("===========================================");
