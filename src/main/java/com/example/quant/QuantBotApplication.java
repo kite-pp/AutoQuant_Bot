@@ -16,7 +16,7 @@ public class QuantBotApplication {
         SpringApplication.run(QuantBotApplication.class, args);
     }
     @Bean
-    @Profile("!test")
+    @Profile("test")
     public CommandLineRunner testRunner(QuantSchedulerService quantSchedulerService) {
         return args -> {
             System.out.println("===========================================");
